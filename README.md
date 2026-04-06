@@ -34,47 +34,6 @@ The app will open at `http://localhost:8501`
 - Click "Create new secret key"
 - Paste it into the sidebar
 
----
-
-## ☁️ Deploy on Streamlit Cloud (For Supervisor)
-
-### Step 1: Push to GitHub
-
-```bash
-git init
-git add .
-git commit -m "Initial commit: PDF Clarity AI"
-git remote add origin https://github.com/YOUR_USERNAME/pdf-clarity-ai.git
-git push -u origin main
-```
-
-### Step 2: Deploy on Streamlit Cloud
-
-1. Go to [https://streamlit.io/cloud](https://streamlit.io/cloud)
-2. Sign in with GitHub
-3. Click **"New app"**
-4. Select your repository: `pdf-clarity-ai`
-5. Set main file path: `app.py`
-6. Click **"Deploy!"**
-
-Your supervisor can access the app at: `https://YOUR_USERNAME-pdf-clarity-ai-app-XXXXX.streamlit.app`
-
-### Step 3: (Optional) Add secrets for pre-filled API keys
-
-In Streamlit Cloud dashboard → your app → **Settings → Secrets**:
-
-```toml
-GEMINI_API_KEY = "AIza..."
-OPENAI_API_KEY = "sk-..."
-```
-
-Then update `app.py` sidebar section to read:
-```python
-import os
-api_key = st.text_input("API Key", value=os.environ.get("GEMINI_API_KEY", ""), type="password")
-```
-
----
 
 ## 📁 Project Structure
 
